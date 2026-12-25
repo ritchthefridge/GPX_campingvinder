@@ -1,3 +1,9 @@
+GPX Camping Explorer 1.4
+
+Nieuw: 8 POI-categorieën; geen fietslaadpunten of toiletten. Lokaal zoeken in opgeslagen OpenFreeMap-tegels, daarna indien toegestaan Overpass. Geen bedrijfswebsites geraadpleegd; OSM-vermelding is geen live bestaanscontrole. Voorbereiden van alle 8 categorieën standaard aan, zichtbaarheid blijft onafhankelijk. Hoog kaartdetail (14) aanbevolen. Offline resultaten zijn een selectie; natuurcampings alleen met expliciete tags. Bestaande kaartcache en routeopslag behouden.
+
+Upload index.html, app.js, offline-map.js, sw.js en LEESMIJ.txt naar dezelfde repository. style.css is ongewijzigd maar wordt ook meegeleverd voor consistente versiecache.
+
 GPX CAMPING EXPLORER 1.3 – EXPERIMENTELE OFFLINE KAART
 
 UPDATE: Vervang index.html, app.js, style.css, sw.js, LEESMIJ.txt en voeg
