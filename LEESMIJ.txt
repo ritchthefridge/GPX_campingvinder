@@ -1,3 +1,16 @@
+VERSIE 1.11 – Persoonlijke websites en notities
+
+- Tik op een camping, natuurcamping, eetgelegenheid of accommodatie.
+- Kies Zoek op Google. De zoekopdracht gebruikt naam, categorie en beschikbare adresgegevens of POI-coördinaten. Google opent in een nieuw tabblad.
+- Controleer de juiste website zelf, kopieer het adres (http/https), plak het in de POI-popup en kies Website / notitie onthouden. Een eigen notitie zonder website is ook mogelijk.
+- Groen wereldbolletje = zelf opgeslagen website of notitie; geen automatische verificatie of garantie op opening. Gele alarmring blijft onafhankelijk.
+- De datum geeft aan wanneer je de gegevens zelf hebt opgeslagen/aangepast.
+- Gegevens blijven lokaal bewaard bij een nieuwe GPX. Herkenning via POI-ID of een unieke overeenkomst in naam, categorie en locatie (40 m). Bij twijfel niet automatisch koppelen.
+- Export van een etappe bevat de bijbehorende persoonlijke gegevens; import voegt ze toe en behoudt de nieuwste opslagdatum. Oudere etappebestanden blijven bruikbaar.
+- Offline zijn notities en URL's leesbaar; zoeken en websites openen vereisen internet en Online-modus. Geen API of abonnement.
+- Via Meer kun je alle eigen websites en notities wissen, los van de route. Browsergegevens wissen kan ook deze gegevens verwijderen.
+- Upload alle zes updatebestanden, wacht op GitHub Pages en herlaad online. Controleer v1.11.
+
 VERSIE 1.10 – Alarmroutes op de kaart
 Upload de zes bestanden uit dit ZIP naar de bestaande GitHub-repository. Open na publicatie online opnieuw, controleer v1.10 en vernieuw zo nodig met Ctrl+F5. Laat de overige bestanden staan. Wis geen browsergegevens.
 Alle opgeslagen fietsverbindingen van actieve, nog niet afgegane fietsafstandsalarmen zijn standaard zichtbaar als dunne oranje stippellijnen. Het compacte afstandslabel toont de geschatte enkele reis vanaf de gekozen GPX-afslag, niet de totale afstand vanaf de huidige GPS-positie. Bij overlap of korte routes kan het label tijdelijk wegvallen; zoom in. Via Alarmroutes aan/uit linksboven of Lagen > Toon actieve alarmroutes schakel je deze laag; de instelling blijft lokaal bewaard. Een alarm pauzeren, laten afgaan of verwijderen verbergt zijn automatische verbinding; opnieuw activeren toont deze weer. De functie Toon afslag blijft beschikbaar om een specifieke verbinding te bekijken, ook als de automatische laag uit staat. Een handmatig berekende route blijft onafhankelijk van deze laag. Bij hemelsbrede of GPX-alarmen zonder opgeslagen fietsverbinding wordt geen verzonnen tracé getekend. Werkt offline zonder nieuwe routeringsaanvragen. Alarmberekening, POI-markeringen, GPX-kilometerlabels en dataopslag blijven behouden. De controle van de offline app-versie gebruikt nu dezelfde cacheversie als de service worker.

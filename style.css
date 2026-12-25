@@ -34,3 +34,6 @@
 #quickMap .alarmQuickRow .alarmQuick{font-size:12px;padding:7px 8px;min-height:44px}
 #quickMap .alarmRoutesQuick[aria-pressed=true]{background:#fff4e5;border-color:#d96713;color:#92400e}
 #quickMap .alarmRoutesQuick[aria-pressed=false]{background:#fff;color:#52655b;border-color:#d5ded9}
+
+/* v1.11: personal POI research */
+.poiResearch{border-top:1px solid #d5ddd4;margin-top:12px;padding-top:10px}.poiResearch h4{font-size:14px;margin:0 0 6px}.poiResearch .researchStamp{color:#17643e;font-weight:600}.poiResearch .researchNote{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f0;padding:7px;border-radius:6px}.poiResearch .researchSearch{font-weight:600;padding:8px 0}.poiResearch summary{font-size:13px;font-weight:600;cursor:pointer;margin:8px 0}.poiResearch label{display:block;font-size:12px;margin:7px 0 3px}.poiResearch input,.poiResearch textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #b9c9bf;border-radius:6px;padding:8px;color:#20352e;background:white}.poiResearch textarea{resize:vertical}.poiResearch button{margin-top:5px}
