@@ -9,7 +9,7 @@ function hav(a,b){const p=(b[0]-a[0])*rad,q=(b[1]-a[1])*rad,h=Math.sin(p/2)**2+M
 function projectTo(p,a,b){let y=(b[0]-a[0])*rad*R,x=(b[1]-a[1])*rad*R*Math.cos(p[0]*rad),py=(p[0]-a[0])*rad*R,px=(p[1]-a[1])*rad*R*Math.cos(p[0]*rad);let t=clamp((px*x+py*y)/(x*x+y*y||1),0,1);const point=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];return{t,point,d:hav(p,point)};}
 let blocks=[];
 function buildGeometry(){segments=[];blocks=[];total=0;for(const line of route.lines){let block=null;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],len=hav(a,b);if(!len)continue;const s={a,b,len,start:total};segments.push(s);total+=len;if(!block||block.segs.length>=100){block={minLat:90,maxLat:-90,minLon:180,maxLon:-180,segs:[]};blocks.push(block);}block.segs.push(s);for(const p of [a,b]){block.minLat=Math.min(block.minLat,p[0]);block.maxLat=Math.max(block.maxLat,p[0]);block.minLon=Math.min(block.minLon,p[1]);block.maxLon=Math.max(block.maxLon,p[1]);}}}}
-// v1.8: distance marks along the original GPX, independent of GPS and map source.
+// v1.9: compact numeric markers directly on the original GPX.
 let kmMarkerCache=null;
 function routeKmPoint(m, segs=segments){
  if(!segs.length)return null;
@@ -22,27 +22,27 @@ function routeKmMarkers(){
  const interval=Number(settings.kmInterval);
  if(!route||!segments.length||![1,2,5,10].includes(interval))return [];
  if(kmMarkerCache?.segs===segments&&kmMarkerCache.interval===interval)return kmMarkerCache.marks;
- const step=interval*1000, marks=[{point:route.lines[0][0],text:'Start · 0 km',end:true,color:'#176344'},{point:route.lines.at(-1).at(-1),text:'Finish · '+km(total),end:true,color:'#a43c36'}];
- for(let m=step;m<total-0.01;m+=step)marks.push({point:routeKmPoint(m),text:(m/1000)+' km',end:false,color:'#58308f'});
+ const step=interval*1000, marks=[{point:route.lines[0][0],text:'0',end:true,color:'#c4edc5',border:'#176344'},{point:route.lines.at(-1).at(-1),text:(total/1000).toLocaleString('nl-NL',{maximumFractionDigits:1}),end:true,color:'#ffc7c3',border:'#a43c36'}];
+ for(let m=step;m<total-0.01;m+=step)marks.push({point:routeKmPoint(m),text:String(m/1000),end:false,color:'#ffdb45',border:'#795b0b'});
  kmMarkerCache={segs:segments,interval,marks};return marks;
 }
 function drawKmMarkers(){
  const marks=routeKmMarkers();if(!marks.length)return;
- ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.save();ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
  const reserved=hit.map(h=>({x:h.x-25,y:h.y-25,w:50,h:50}));
  if(gps){const [x,y]=screen(gps.point);reserved.push({x:x-14,y:y-14,w:28,h:28});}
  // Reserve the fixed map controls, so labels do not sit underneath them.
  const canvasBox=canvas.getBoundingClientRect();for(const id of ['quickMap','detourBar','mapPopup','alarmBanner','mapNotice']){const el=$(id);if(!el||el.hidden)continue;const b=el.getBoundingClientRect();if(b.width&&b.height)reserved.push({x:b.left-canvasBox.left-3,y:b.top-canvasBox.top-3,w:b.width+6,h:b.height+6});}
  const buttons=document.querySelector('.mapButtons');if(buttons){const b=buttons.getBoundingClientRect();reserved.push({x:b.left-canvasBox.left-3,y:b.top-canvasBox.top-3,w:b.width+6,h:b.height+6});}
  const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
- for(const m of marks){const [x,y]=screen(m.point);if(x<0||y<0||x>W||y>H)continue;const w=Math.ceil(ctx.measureText(m.text).width)+12,h=21;
-  const choices=[[x-w/2,y-31],[x-w/2,y+12],[x+13,y-h/2],[x-w-13,y-h/2]];
-  let rect=null;for(const [lx,ly] of choices){const r={x:lx,y:ly,w,h};if(lx<3||ly<3||lx+w>W-3||ly+h>H-25||reserved.some(b=>overlaps(r,b)))continue;rect=r;break;}
-  if(!rect)continue;
+ // The marker is centered on the route; skip rather than displace it when crowded.
+ for(const m of marks){
+  const [x,y]=screen(m.point),w=Math.max(14,Math.ceil(ctx.measureText(m.text).width)+6),h=14;
+  const rect={x:x-w/2,y:y-h/2,w,h};
+  if(rect.x<3||rect.y<3||rect.x+w>W-3||rect.y+h>H-25||reserved.some(b=>overlaps(rect,b)))continue;
   reserved.push({x:rect.x-3,y:rect.y-3,w:w+6,h:h+6});
-  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(clamp(x,rect.x,rect.x+w),clamp(y,rect.y,rect.y+h));ctx.strokeStyle=m.color;ctx.lineWidth=1.5;ctx.stroke();
-  if(!m.end&&!hit.some(a=>Math.hypot(a.x-x,a.y-y)<20)){ctx.beginPath();ctx.arc(x,y,3.8,0,2*Math.PI);ctx.fillStyle=m.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.4;ctx.stroke();}
-  ctx.beginPath();ctx.roundRect(rect.x,rect.y,w,h,5);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=m.color;ctx.lineWidth=1.3;ctx.stroke();ctx.fillStyle=m.color;ctx.fillText(m.text,rect.x+w/2,rect.y+h/2+.5);
+  ctx.beginPath();ctx.roundRect(rect.x,rect.y,w,h,3);ctx.fillStyle=m.color;ctx.fill();ctx.strokeStyle=m.border;ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#25251e';ctx.fillText(m.text,x,y+.5);
  }
  ctx.restore();
 }

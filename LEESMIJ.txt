@@ -1,3 +1,6 @@
+VERSIE 1.9 – Compacte GPX-kilometerlabels
+Kleine gele blokjes direct op de GPX-lijn, alleen cijfers, zonder witte tekstbox of verbindingslijn. Groen startpunt 0, lichtrood eindpunt met totale afstand (afgerond op 0,1 km). Labels blijven bij overlap verborgen; zoom in om meer te zien. Instelbaar 1/2/5/10 km of uit, ongewijzigde afstandsberekening. Alarmen en fietsrouteberekening ongewijzigd. Bestaande lokale gegevens blijven behouden.
+
 VERSIE 1.8 – GPX-kilometerlabels
 Direct op de kaart linksboven: GPX km → Uit / 1 / 2 / 5 / 10 km. Ook in Lagen. Standaard 5 km. Start 0 km en finish met totale lengte. De markeringen gebruiken de cumulatieve GPX-afstand, niet de hemelsbrede afstand; bij losse tracksegmenten wordt de afstand tussen segmenten niet opgeteld, zoals in de bestaande routeberekening. Bij uitzoomen kunnen labels tijdelijk wegvallen om POI’s en andere labels leesbaar te houden. Werkt zonder internet; instellingen worden lokaal bewaard. Bij omkeren van de route worden de markeringen opnieuw vanaf de nieuwe start berekend. Alarm- en rerouteberekening zelf is ongewijzigd.
 
