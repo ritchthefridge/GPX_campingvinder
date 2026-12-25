@@ -1,4 +1,4 @@
-const CACHE='gpx-explorer-v1.5.0';const FILES=['./','./index.html','./style.css?v=1.5','./app.js?v=1.5','./offline-map.js?v=1.5','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='gpx-explorer-v1.6.0';const FILES=['./','./index.html','./style.css?v=1.6','./app.js?v=1.6','./offline-map.js?v=1.6','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gpx-explorer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Cache app shell only. Do not cache/prefetch OSM tiles or external requests.
