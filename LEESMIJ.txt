@@ -1,0 +1,33 @@
+GPX CAMPING EXPLORER 1.0
+=======================
+Een zelfstandige, mobiele webapp zonder eigen server of betaalde API-sleutel.
+
+PUBLICEREN VIA GITHUB PAGES
+1. Maak in GitHub een nieuwe PUBLIC repository met de naam gpx-explorer.
+2. Pak het ZIP-bestand uit. Upload alle bestanden uit de uitgepakte map naar de root van de repository (niet de ZIP zelf). Commit naar main.
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+4. Actions: controleer het groene vinkje. Settings > Pages > Visit site.
+   Bij het account ritchthefridge is het verwachte adres https://ritchthefridge.github.io/gpx-explorer/ (pas actief na publicatie).
+5. Open dit adres op de smartphone. Gebruik menu > installeren/toevoegen aan startscherm (Android) of Deel > Zet op beginscherm (iPhone/Safari).
+
+GEBRUIK
+- + GPX: kies een GPX-bestand op de telefoon. Tracks en routepunten worden ondersteund; losse waypoints niet. Meerdere tracksegmenten worden afzonderlijk getekend; geen verbinding door lege tussenstukken. Max. 40 MB per import; heel lange routes liever splitsen.
+- Lagen: kies campings, natuurcampings (OSM-subset), supermarkten/gemakswinkels, drinkwater, fietsreparatie, expliciete fietslaadpunten, horeca, hotels/hostels, treinstations en toiletten. Standaard 5 km, per laag afzonderlijk aanpasbaar. Zoek de volgende 100 km of de hele track. Zoekacties lopen in delen; je kunt annuleren. Verruimen van de afstand of kiezen van nieuwe lagen vraagt een nieuwe zoekactie; verkleinen filtert bestaande resultaten direct.
+- Resultaten: sorteer langs GPX, afstand naast GPX of afstand vanaf GPS. Tik op een punt voor OSM-details, externe navigatie of berekende fietsafstand vanaf het dichtstbijzijnde GPX-punt of je GPS (indien actief).
+- GPS aan: geef toestemming. De blauwe stip toont de positie en de cirkel de gemelde nauwkeurigheid. GPS uit stopt het volgen. Via Meer kun je volgmodus, afwijkingswaarschuwing en scherm-aanhouden instellen. Afgelegd/resterend zijn geschatte routekilometers, geen werkelijke ritmeting. GPS en kaartvolging kunnen onderbroken worden bij schermvergrendeling.
+- Meer: keer de route om, stel afwijkingsdrempel in, beheer lokale opslag en installatie.
+- DEMO: fictieve testroute met fictieve voorzieningen, geen echte campinggegevens. Niet bedoeld voor navigatie.
+
+OFFLINE EN PRIVACY
+De service worker bewaart uitsluitend de applicatiebestanden. Na een geslaagde eerste online installatie kan de app-shell offline heropenen. IndexedDB bewaart de laatst gebruikte echte GPX, instellingen en resultaten op dit apparaat; browser kan opslag wissen, daarom GPX-bestanden zelf bewaren. Offline kaarttegels worden niet gedownload; de OSM-kaartachtergrond kan wegvallen, track en punten blijven getekend. Nieuwe zoekacties en routeberekeningen vereisen internet. GPX en GPS worden niet op GitHub opgeslagen. Bij zoeken worden routecoördinaten naar Overpass gestuurd; bij expliciet berekenen van fietsafstand worden start- en eindcoördinaten naar OSRM gestuurd. Normaal kaartgebruik verstuurt tegelverzoeken naar OSM.
+
+BEPERKINGEN
+OSM is niet volledig of live; afstanden tot de track zijn hemelsbreed naar het objectpunt/centrum, routekilometers zijn indicatief. Op kruisingen en lussen kan de positieprojectie ambigu zijn. Geen reserveringsinformatie. Controleer toegangswegen en openstelling. Publieke API's kunnen traag of tijdelijk onbereikbaar zijn. Bij grote of ingewikkelde tracks kan zoeken lang duren. Natuurcampings en fietslaadpunten worden alleen gevonden wanneer passend getagd. Geen massale tile downloads; geen garanties voor offline achtergrondkaart. Webapp is geen vervanger voor een offline navigatie-app. De corridor is een visuele benadering op de kaart. 
+
+LOKAAL TESTEN (Windows)
+Open de map in Verkenner, typ cmd in de adresbalk en voer uit:
+python -m http.server 8000 --bind 127.0.0.1
+Open http://localhost:8000/ en laat het venster actief. Gebruik GitHub Pages via HTTPS voor testen op de smartphone.
+
+TESTSTATUS
+JavaScript-syntaxis gecontroleerd. Mobiele Chromium-weergave (390 x 844) getest met fictieve GPS en API-antwoorden voor import, zoekresultaten, afstandsberekening, filters en routevoortgang. Werkelijke API-aanroepen, fysieke telefoon, offline herstart en service-workerinstallatie konden in de testomgeving niet worden geverifieerd.
