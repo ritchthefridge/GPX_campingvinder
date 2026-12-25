@@ -1,33 +1,23 @@
-GPX CAMPING EXPLORER 1.0
-=======================
-Een zelfstandige, mobiele webapp zonder eigen server of betaalde API-sleutel.
+GPX CAMPING EXPLORER 1.2 — ETAPPE VOORBEREIDEN
 
-PUBLICEREN VIA GITHUB PAGES
-1. Maak in GitHub een nieuwe PUBLIC repository met de naam gpx-explorer.
-2. Pak het ZIP-bestand uit. Upload alle bestanden uit de uitgepakte map naar de root van de repository (niet de ZIP zelf). Commit naar main.
-3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Actions: controleer het groene vinkje. Settings > Pages > Visit site.
-   Bij het account ritchthefridge is het verwachte adres https://ritchthefridge.github.io/gpx-explorer/ (pas actief na publicatie).
-5. Open dit adres op de smartphone. Gebruik menu > installeren/toevoegen aan startscherm (Android) of Deel > Zet op beginscherm (iPhone/Safari).
+UPDATE BESTAANDE GITHUB-REPOSITORY
+Pak het update-ZIP uit en vervang index.html, app.js, style.css, sw.js en LEESMIJ.txt in de hoofdmap van GPX_campingvinder. Laat de andere bestanden staan. Commit naar main. Controleer Actions en open de site na succesvolle publicatie. Ctrl+F5 op de pc. Controleer v1.2 in de titel. Sluit een oude geïnstalleerde webapp en open online opnieuw om de service worker bij te werken.
 
-GEBRUIK
-- + GPX: kies een GPX-bestand op de telefoon. Tracks en routepunten worden ondersteund; losse waypoints niet. Meerdere tracksegmenten worden afzonderlijk getekend; geen verbinding door lege tussenstukken. Max. 40 MB per import; heel lange routes liever splitsen.
-- Lagen: kies campings, natuurcampings (OSM-subset), supermarkten/gemakswinkels, drinkwater, fietsreparatie, expliciete fietslaadpunten, horeca, hotels/hostels, treinstations en toiletten. Standaard 5 km, per laag afzonderlijk aanpasbaar. Zoek de volgende 100 km of de hele track. Zoekacties lopen in delen; je kunt annuleren. Verruimen van de afstand of kiezen van nieuwe lagen vraagt een nieuwe zoekactie; verkleinen filtert bestaande resultaten direct.
-- Resultaten: sorteer langs GPX, afstand naast GPX of afstand vanaf GPS. Tik op een punt voor OSM-details, externe navigatie of berekende fietsafstand vanaf het dichtstbijzijnde GPX-punt of je GPS (indien actief).
-- GPS aan: geef toestemming. De blauwe stip toont de positie en de cirkel de gemelde nauwkeurigheid. GPS uit stopt het volgen. Via Meer kun je volgmodus, afwijkingswaarschuwing en scherm-aanhouden instellen. Afgelegd/resterend zijn geschatte routekilometers, geen werkelijke ritmeting. GPS en kaartvolging kunnen onderbroken worden bij schermvergrendeling.
-- Meer: keer de route om, stel afwijkingsdrempel in, beheer lokale opslag en installatie.
-- DEMO: fictieve testroute met fictieve voorzieningen, geen echte campinggegevens. Niet bedoeld voor navigatie.
+DE AVOND VOOR VERTREK
+1. Open op je smartphone via wifi de webapp en importeer de GPX voor de volgende dag.
+2. Open Lagen; selecteer de gewenste voorzieningen en de afstand vanaf de route.
+3. Druk op Bereid hele etappe voor. Campings worden eerst opgehaald; daarna andere lagen. De teller toont voortgang en seconden. Data worden per succesvol zoekdeel opgeslagen; een mislukte of afgebroken actie kan worden hervat met dezelfde knop. Herhaalde zoekacties gebruiken al afgedekte delen. Vernieuwen is een expliciete online actie; eerder gevonden punten worden behouden, ook wanneer een nieuw antwoord minder punten bevat.
+4. Controleer de melding Etappe voorbereid en lokaal opgeslagen. Deze betekent dat de gekozen lagen en radii de hele route afdekken en dat de app-bestanden lokaal beschikbaar zijn. OSM is niet volledig; ook nul gevonden campings kan een geldig zoekresultaat zijn.
+5. Schakel Offline rijden in. Test met vliegtuigmodus: sluit de app en open opnieuw, controleer route en Resultaten. GPS kan buiten werken zonder internet; schakel deze aan en controleer toestemming. De OSM-achtergrond is NIET gegarandeerd offline; de route en punten worden ook op een neutrale kaartachtergrond getekend. Nieuwe kaarttegels, zoekacties en fietsrouteberekeningen werken niet offline. Geen bulkdownload van publieke OSM-tegels.
+6. Schakel Offline rijden uit zodra je een nieuwe etappe via wifi wilt voorbereiden.
 
-OFFLINE EN PRIVACY
-De service worker bewaart uitsluitend de applicatiebestanden. Na een geslaagde eerste online installatie kan de app-shell offline heropenen. IndexedDB bewaart de laatst gebruikte echte GPX, instellingen en resultaten op dit apparaat; browser kan opslag wissen, daarom GPX-bestanden zelf bewaren. Offline kaarttegels worden niet gedownload; de OSM-kaartachtergrond kan wegvallen, track en punten blijven getekend. Nieuwe zoekacties en routeberekeningen vereisen internet. GPX en GPS worden niet op GitHub opgeslagen. Bij zoeken worden routecoördinaten naar Overpass gestuurd; bij expliciet berekenen van fietsafstand worden start- en eindcoördinaten naar OSRM gestuurd. Normaal kaartgebruik verstuurt tegelverzoeken naar OSM.
+ANDERE VERBETERINGEN
+- Online zoeken over volgende 10, 25, 50, 100 km of hele GPX. Standaard 25 km voor nieuwe instellingen. GPS-voortgang wordt alleen gebruikt voor zoekstart als je binnen 5 km van de track bent.
+- Zoekopdrachten in stukken van 20 km, campinglagen eerst, compacte bbox of vereenvoudigde corridor, lokale afstandsfiltering. Timeout per server 27 seconden; daarna alternatief. Publieke servers kunnen traag blijven.
+- Online automatisch aanvullen is optioneel en standaard uit; maximaal een poging per 90 seconden bij minimaal 10 km verplaatsing langs route, alleen als dekking ontbreekt en je GPS dicht bij de track is. Geen automatische zoekacties in offline rijmodus.
+- Via Meer > Exporteer route + voorzieningen kun je een JSON-bestand bewaren of zelf naar je smartphone sturen. Via Importeer voorbereide etappe lees je dit op het andere apparaat in. Dit bestand bevat je GPX en POI's, geen GPS-geschiedenis. Deel het alleen met wie je vertrouwt. Het importeren vervangt je huidige etappe. De app-shell moet op elk apparaat vooraf online geladen zijn.
+- Via Meer kun je blijvende opslag aanvragen; browsers kunnen lokale gegevens wissen. Bewaar je oorspronkelijke GPX en eventueel de JSON-export. De app bewaart slechts één etappe tegelijk.
 
-BEPERKINGEN
-OSM is niet volledig of live; afstanden tot de track zijn hemelsbreed naar het objectpunt/centrum, routekilometers zijn indicatief. Op kruisingen en lussen kan de positieprojectie ambigu zijn. Geen reserveringsinformatie. Controleer toegangswegen en openstelling. Publieke API's kunnen traag of tijdelijk onbereikbaar zijn. Bij grote of ingewikkelde tracks kan zoeken lang duren. Natuurcampings en fietslaadpunten worden alleen gevonden wanneer passend getagd. Geen massale tile downloads; geen garanties voor offline achtergrondkaart. Webapp is geen vervanger voor een offline navigatie-app. De corridor is een visuele benadering op de kaart. 
-
-LOKAAL TESTEN (Windows)
-Open de map in Verkenner, typ cmd in de adresbalk en voer uit:
-python -m http.server 8000 --bind 127.0.0.1
-Open http://localhost:8000/ en laat het venster actief. Gebruik GitHub Pages via HTTPS voor testen op de smartphone.
-
-TESTSTATUS
-JavaScript-syntaxis gecontroleerd. Mobiele Chromium-weergave (390 x 844) getest met fictieve GPS en API-antwoorden voor import, zoekresultaten, afstandsberekening, filters en routevoortgang. Werkelijke API-aanroepen, fysieke telefoon, offline herstart en service-workerinstallatie konden in de testomgeving niet worden geverifieerd.
+BEPERKINGEN EN TESTSTATUS
+GPS en routevoortgang zijn schattingen en kunnen stoppen bij vergrendeld scherm. POI's zijn gebaseerd op OSM, geen garantie op volledigheid, opening of bereikbaarheid. Afstand naast route is hemelsbreed. Live fietsafstandberekening vereist internet. Geen gegarandeerde offline basiskaart; geen vervanging van offline navigatiesoftware.
+JavaScript-syntaxis en zoeklogica getest met gesimuleerde API-antwoorden: prioriteit campings, gedeeltelijke dekking, hele etappe, cachehergebruik, grotere radius, behoud bij serverfout, offline blokkering. Volledige browsertest en service-worker offline herstart zijn door toegangsbeperkingen van de testomgeving niet geverifieerd. Test daarom op de smartphone voor vertrek.
