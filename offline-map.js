@@ -1,4 +1,4 @@
-/* GPX Camping Explorer 1.4: local vector maps, no bulk OSM raster requests. */
+/* GPX Camping Explorer 1.5: local vector maps, no bulk OSM raster requests. */
 const OfflineMap=(()=>{
  const CACHE='camping-vector-tiles-v1', BASE='https://tiles.openfreemap.org/planet/latest/', MAX=14, LIMIT=50_000_000, SOFT=42_000_000;
  const $=id=>document.getElementById(id), url=k=>BASE+k+'.pbf', norm=(x,z)=>((x%2**z)+2**z)%2**z;

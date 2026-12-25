@@ -1,3 +1,6 @@
+UPDATE 1.5 — Kaartschakelaar
+Bovenaan de kaart: Online (OSM met lokale terugval) of Offline (alleen lokale kaarten en voorzieningen). De instellingen bij Lagen worden gesynchroniseerd. Downloaden blijft handmatig. Bij geen verbinding blijft de kaart lokaal, ook als Online is gekozen. Bestaande kaartopslag en GPX blijven behouden.
+
 GPX Camping Explorer 1.4
 
 Nieuw: 8 POI-categorieën; geen fietslaadpunten of toiletten. Lokaal zoeken in opgeslagen OpenFreeMap-tegels, daarna indien toegestaan Overpass. Geen bedrijfswebsites geraadpleegd; OSM-vermelding is geen live bestaanscontrole. Voorbereiden van alle 8 categorieën standaard aan, zichtbaarheid blijft onafhankelijk. Hoog kaartdetail (14) aanbevolen. Offline resultaten zijn een selectie; natuurcampings alleen met expliciete tags. Bestaande kaartcache en routeopslag behouden.
@@ -74,3 +77,5 @@ ANDERE VERBETERINGEN
 BEPERKINGEN EN TESTSTATUS
 GPS en routevoortgang zijn schattingen en kunnen stoppen bij vergrendeld scherm. POI's zijn gebaseerd op OSM, geen garantie op volledigheid, opening of bereikbaarheid. Afstand naast route is hemelsbreed. Live fietsafstandberekening vereist internet. Geen gegarandeerde offline basiskaart; geen vervanging van offline navigatiesoftware.
 JavaScript-syntaxis en zoeklogica getest met gesimuleerde API-antwoorden: prioriteit campings, gedeeltelijke dekking, hele etappe, cachehergebruik, grotere radius, behoud bij serverfout, offline blokkering. Volledige browsertest en service-worker offline herstart zijn door toegangsbeperkingen van de testomgeving niet geverifieerd. Test daarom op de smartphone voor vertrek.
+
+Versie 1.5: Bereken fietsafstand vanaf GPX of GPS sluit de POI-popup. Het oranje fietstracé blijft zichtbaar, met afstand en geschatte tijd in een compacte balk. X op die balk stopt of wist de berekening; het kaderknopje zoomt opnieuw in. GPS-volging centreert niet automatisch zolang het fietstracé getoond wordt. De Online/Offline-knoppen linksboven schakelen kaartmodus en offline rijden tegelijk.
