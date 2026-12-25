@@ -28,3 +28,9 @@
 
 /* v1.8: quick distance scale, compact but touch friendly */
 .kmQuick{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid #d5ded9;background:#fffffff5;border-radius:8px;box-shadow:0 2px 6px #0002;color:#174c3e;font-weight:650;font-size:12px;max-width:100%}.kmQuick label{margin:0;white-space:nowrap}.kmQuick select{width:auto;min-width:76px;min-height:40px;margin:0;padding:5px 7px;font-size:14px;color:#174c3e;border:1px solid #d5ded9;border-radius:6px;background:#fff}.kmBox small{display:block;margin-top:8px;line-height:1.4}
+
+/* v1.10: separate, persistent alarm-route visibility switch. */
+.alarmQuickRow{display:flex;flex-wrap:wrap;gap:4px;max-width:100%;align-items:center}
+#quickMap .alarmQuickRow .alarmQuick{font-size:12px;padding:7px 8px;min-height:44px}
+#quickMap .alarmRoutesQuick[aria-pressed=true]{background:#fff4e5;border-color:#d96713;color:#92400e}
+#quickMap .alarmRoutesQuick[aria-pressed=false]{background:#fff;color:#52655b;border-color:#d5ded9}
