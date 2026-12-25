@@ -1,3 +1,6 @@
+VERSIE 1.8 – GPX-kilometerlabels
+Direct op de kaart linksboven: GPX km → Uit / 1 / 2 / 5 / 10 km. Ook in Lagen. Standaard 5 km. Start 0 km en finish met totale lengte. De markeringen gebruiken de cumulatieve GPX-afstand, niet de hemelsbrede afstand; bij losse tracksegmenten wordt de afstand tussen segmenten niet opgeteld, zoals in de bestaande routeberekening. Bij uitzoomen kunnen labels tijdelijk wegvallen om POI’s en andere labels leesbaar te houden. Werkt zonder internet; instellingen worden lokaal bewaard. Bij omkeren van de route worden de markeringen opnieuw vanaf de nieuwe start berekend. Alarm- en rerouteberekening zelf is ongewijzigd.
+
 UPDATE 1.5 — Kaartschakelaar
 Bovenaan de kaart: Online (OSM met lokale terugval) of Offline (alleen lokale kaarten en voorzieningen). De instellingen bij Lagen worden gesynchroniseerd. Downloaden blijft handmatig. Bij geen verbinding blijft de kaart lokaal, ook als Online is gekozen. Bestaande kaartopslag en GPX blijven behouden.
 

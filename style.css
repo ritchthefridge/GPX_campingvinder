@@ -25,3 +25,6 @@
 
 /* v1.7 alarm markers legend */
 .alarmLegend{font-size:12px;line-height:1.7}.alarmLegend span{display:inline-block;border:1px solid #26352e;border-radius:50%;width:17px;height:17px;text-align:center;line-height:15px;color:#26352e;font-weight:bold}.alarmLegendActive{background:#ffd43b}.alarmLegendPaused{background:#e5e7eb;border-style:dashed!important}.alarmLegendFired{background:#68caff}.alarmMarkerInfo{background:#fff4c0;padding:5px 8px;border-radius:5px;color:#26352e;font-weight:650}
+
+/* v1.8: quick distance scale, compact but touch friendly */
+.kmQuick{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid #d5ded9;background:#fffffff5;border-radius:8px;box-shadow:0 2px 6px #0002;color:#174c3e;font-weight:650;font-size:12px;max-width:100%}.kmQuick label{margin:0;white-space:nowrap}.kmQuick select{width:auto;min-width:76px;min-height:40px;margin:0;padding:5px 7px;font-size:14px;color:#174c3e;border:1px solid #d5ded9;border-radius:6px;background:#fff}.kmBox small{display:block;margin-top:8px;line-height:1.4}
