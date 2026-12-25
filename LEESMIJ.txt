@@ -1,3 +1,50 @@
+GPX CAMPING EXPLORER 1.3 – EXPERIMENTELE OFFLINE KAART
+
+UPDATE: Vervang index.html, app.js, style.css, sw.js, LEESMIJ.txt en voeg
+het nieuwe bestand offline-map.js toe in de bestaande GitHub-repository.
+Laat manifest.webmanifest, icon-192.png, icon-512.png en voorbeeld.gpx staan.
+Publiceer op GitHub Pages. Open online, vernieuw en controleer v1.3.
+
+OFFLINE KAART – Lagen > Offline kaart voorbereiden
+1. Open je GPX en kies de gewenste voorzieningen zoals voorheen.
+2. Bereid de hele etappe (POI's) voor, als internet beschikbaar is.
+3. Kies kaartbreedte (standaard 5 km aan beide zijden) en detailniveau.
+4. Bekijk het aantal tegels en de grove opslagindicatie.
+5. Klik Download / hervat één kaartdeel. Dit start alleen handmatig.
+   Eén verzoek tegelijk voor de download; 12 seconden time-out per tegel.
+   De app stopt bij een fout of wegvallend internet, zonder automatische retry.
+   Gebruik Stop kaartdownload om onmiddellijk af te breken. Eerder succesvol
+   opgeslagen tegels blijven bewaard. Klik later opnieuw om ontbrekende tegels
+   te downloaden. Maximaal 3000 tegels en 50 MB per handmatige download;
+   veiligheidsmarge 42 MB, maximaal 5 MB per tegel. Werkelijk netwerkverkeer
+   kan afwijken van de lokaal opgeslagen (gedecodeerde) bestandsgrootte.
+6. Automatisch: OSM online, lokaal OpenFreeMap offline. Je kunt ook OSM,
+   OpenFreeMap hybride (online + lokaal) of uitsluitend lokaal kiezen.
+7. Test voor vertrek in vliegtuigmodus. Controleer de kaartstatus en zoom.
+
+Kaartdata: OpenFreeMap / OpenMapTiles / OpenStreetMap. Voorwaarden:
+https://openfreemap.org/tos/ . Klassieke OSM-tegels worden NIET vooraf
+massaal gedownload. Online OSM blijft de vertrouwde kaart. Offline wordt
+OpenFreeMap-vectordata met een eigen vereenvoudigde canvas-fietskaart getoond,
+niet de exacte OSM Carto- of Liberty-stijl. Kleine paden, gebouwen en namen
+kunnen ontbreken. Bronzoom maximaal 14 in deze versie; hoger inzoomen kan
+maar levert geen extra brondata op. Hoogtelijnen zijn niet toegevoegd.
+Lager opgeslagen zoomniveau kan worden gebruikt als grovere terugval.
+
+Opslag: kaarttegels blijven lokaal op hetzelfde apparaat, ook bij het openen
+van een nieuwe GPX; meerdere etappes kunnen dus kaarttegels delen. Het
+bestaande JSON-exportbestand bevat alleen route en POI's, geen kaarttegels.
+De optie om het huidige kaartgebied te wissen kan overlappende kaartdelen
+van andere etappes verwijderen. 'Wis alle offline kaarten' laat route en
+POI's intact. De browser kan gegevens opruimen; vraag blijvende opslag aan.
+De app bewaart zoals eerder alleen de laatst geopende GPX en POI-set.
+
+Teststatus: JavaScript-syntaxis en gesimuleerde vectortegel-decoder, planner,
+opslag, annuleren/hervatten en geen verzoeken bij offline start getest.
+Echte externe kaartdata en volledige browsertest niet bevestigd; localhost
+werd door de testomgeving geblokkeerd. Test eerst een kleine GPX in NL.
+
+--- HANDLEIDING VORIGE VERSIE (1.2) ---
 GPX CAMPING EXPLORER 1.2 — ETAPPE VOORBEREIDEN
 
 UPDATE BESTAANDE GITHUB-REPOSITORY
